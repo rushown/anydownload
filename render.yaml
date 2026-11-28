@@ -1,0 +1,20 @@
+# Render Blueprint: New → Blueprint → pick this repo. Deploys the whole app as one free web service.
+services:
+  - type: web
+    name: anydownload
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        value: "*"
+      # Free plan has 512 MB RAM: two yt-dlp runs at once is the safe maximum
+      - key: MAX_PROBES
+        value: "2"
+      # Optional — paste your cookies.txt as base64 if YouTube asks to "confirm you're not a bot"
+      - key: COOKIES_B64
+        sync: false

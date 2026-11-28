@@ -1,0 +1,11 @@
+services:
+  anydownload:
+    build: .
+    ports: ["8787:10000"]
+    environment:
+      # Set a real one: openssl rand -hex 32
+      SECRET: ${SECRET:?Set SECRET, e.g. SECRET=$(openssl rand -hex 32) docker compose up}
+      CLIENT_ORIGIN: "*"
+      # No reverse proxy in front locally: don't trust X-Forwarded-For
+      TRUST_PROXY: "0"
+    restart: unless-stopped
